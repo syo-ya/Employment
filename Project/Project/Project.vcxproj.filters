@@ -25,31 +25,31 @@
     <Filter Include="Source\Stage">
       <UniqueIdentifier>{038764dd-78a9-4938-bc8c-a623cec8db06}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\StageObject">
-      <UniqueIdentifier>{7f49bfd5-1b48-4bd7-accb-3da00448292d}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source\StageObject\Block">
-      <UniqueIdentifier>{2487204a-c27f-4a63-906f-25f75bd7f4e7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source\StageObject\Floor">
-      <UniqueIdentifier>{93d0fb30-3b0c-49ce-b300-db120bb73b35}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source\Library">
       <UniqueIdentifier>{97c95874-3b82-45d0-8736-31d0a26fb741}</UniqueIdentifier>
     </Filter>
     <Filter Include="Source\Library\Json">
       <UniqueIdentifier>{a6e168dd-508f-40ff-bac3-6b44bbd0bc3e}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Stage\Scene">
+    <Filter Include="Source\Scene">
       <UniqueIdentifier>{490f0a56-afdb-4188-b47b-311bcc0dc03a}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\StageObject\Item">
+    <Filter Include="Source\Stage\StageObject">
+      <UniqueIdentifier>{7f49bfd5-1b48-4bd7-accb-3da00448292d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Stage\StageObject\Block">
+      <UniqueIdentifier>{2487204a-c27f-4a63-906f-25f75bd7f4e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Stage\StageObject\Floor">
+      <UniqueIdentifier>{93d0fb30-3b0c-49ce-b300-db120bb73b35}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Stage\StageObject\Item">
       <UniqueIdentifier>{b3ad265f-ba74-402c-a88d-a1eecaff31ee}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\StageObject\Item\SpeedDown">
+    <Filter Include="Source\Stage\StageObject\Item\SpeedDown">
       <UniqueIdentifier>{25f4f2fc-090b-41ca-a040-69d490a445ed}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\StageObject\Item\SpeedUp">
+    <Filter Include="Source\Stage\StageObject\Item\SpeedUp">
       <UniqueIdentifier>{e7041a93-8351-48a1-91e8-375300583d42}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
@@ -94,43 +94,43 @@
       <Filter>Source\Camera</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\SceneBase.cpp">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\SceneManager.cpp">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\TitleScene.cpp">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\PlayScene.cpp">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\GameOver.cpp">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Scene\ClearScene.cpp">
-      <Filter>Source\Stage\Scene</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\StageObject\StageObject.cpp">
-      <Filter>Source\StageObject</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\StageObject\Block\Block.cpp">
-      <Filter>Source\StageObject\Block</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\StageObject\Floor\Floor.cpp">
-      <Filter>Source\StageObject\Floor</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\StageObject\StageObjectManager.cpp">
-      <Filter>Source\StageObject</Filter>
+      <Filter>Source\Scene</Filter>
     </ClCompile>
     <ClCompile Include="Source\Stage\StageManager.cpp">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Stage</Filter>
     </ClCompile>
-    <ClCompile Include="Source\StageObject\Item\SpeedUp\SpeedUp.cpp">
-      <Filter>Source\StageObject\Item\SpeedUp</Filter>
+    <ClCompile Include="Source\Stage\StageObject\StageObject.cpp">
+      <Filter>Source\Stage\StageObject</Filter>
     </ClCompile>
-    <ClCompile Include="Source\StageObject\Item\SpeedDown\SpeedDown.cpp">
-      <Filter>Source\StageObject\Item\SpeedDown</Filter>
+    <ClCompile Include="Source\Stage\StageObject\StageObjectManager.cpp">
+      <Filter>Source\Stage\StageObject</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Stage\StageObject\Item\SpeedDown\SpeedDown.cpp">
+      <Filter>Source\Stage\StageObject\Item\SpeedDown</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Stage\StageObject\Item\SpeedUp\SpeedUp.cpp">
+      <Filter>Source\Stage\StageObject\Item\SpeedUp</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Stage\StageObject\Block\Block.cpp">
+      <Filter>Source\Stage\StageObject\Block</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Stage\StageObject\Floor\Floor.cpp">
+      <Filter>Source\Stage\StageObject\Floor</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -171,64 +171,64 @@
       <Filter>Source\Camera</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\SceneBase.h">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\SceneManager.h">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\TitleScene.h">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\PlayScene.h">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\GameOver.h">
-      <Filter>Source\Stage\Scene</Filter>
+      <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Scene\ClearScene.h">
-      <Filter>Source\Stage\Scene</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\StageObject\StageObject.h">
-      <Filter>Source\StageObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\StageObject\Block\Block.h">
-      <Filter>Source\StageObject\Block</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\StageObject\Floor\Floor.h">
-      <Filter>Source\StageObject\Floor</Filter>
+      <Filter>Source\Scene</Filter>
     </ClInclude>
     <ClInclude Include="Source\Library\json\json.hpp">
       <Filter>Source\Library\Json</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Scene\SceneParameter.h">
+      <Filter>Source\Scene</Filter>
+    </ClInclude>
     <ClInclude Include="Source\Stage\StageManager.h">
       <Filter>Source\Stage</Filter>
     </ClInclude>
-    <ClInclude Include="Source\StageObject\StageObjectManager.h">
-      <Filter>Source\StageObject</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\StageObject\Floor\FloorParameter.h">
-      <Filter>Source\StageObject\Floor</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\StageObject\Block\BlockParameter.h">
-      <Filter>Source\StageObject\Block</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Scene\SceneParameter.h">
+    <ClInclude Include="Source\Stage\StageParameter.h">
       <Filter>Source\Stage</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Stage\StageParameter.h">
-      <Filter>Source\StageObject</Filter>
+    <ClInclude Include="Source\Stage\StageObject\StageObject.h">
+      <Filter>Source\Stage\StageObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\StageObject\Item\SpeedUp\SpeedUp.h">
-      <Filter>Source\StageObject\Item\SpeedUp</Filter>
+    <ClInclude Include="Source\Stage\StageObject\StageObjectManager.h">
+      <Filter>Source\Stage\StageObject</Filter>
     </ClInclude>
-    <ClInclude Include="Source\StageObject\Item\SpeedUp\SpeedUpParameter.h">
-      <Filter>Source\StageObject\Item\SpeedUp</Filter>
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedDown\SpeedDown.h">
+      <Filter>Source\Stage\StageObject\Item\SpeedDown</Filter>
     </ClInclude>
-    <ClInclude Include="Source\StageObject\Item\SpeedDown\SpeedDown.h">
-      <Filter>Source\StageObject\Item\SpeedDown</Filter>
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedDown\SpeedDownParameter.h">
+      <Filter>Source\Stage\StageObject\Item\SpeedDown</Filter>
     </ClInclude>
-    <ClInclude Include="Source\StageObject\Item\SpeedDown\SpeedDownParameter.h">
-      <Filter>Source\StageObject\Item\SpeedDown</Filter>
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedUp\SpeedUp.h">
+      <Filter>Source\Stage\StageObject\Item\SpeedUp</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedUp\SpeedUpParameter.h">
+      <Filter>Source\Stage\StageObject\Item\SpeedUp</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Stage\StageObject\Block\Block.h">
+      <Filter>Source\Stage\StageObject\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Stage\StageObject\Block\BlockParameter.h">
+      <Filter>Source\Stage\StageObject\Block</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Stage\StageObject\Floor\Floor.h">
+      <Filter>Source\Stage\StageObject\Floor</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Stage\StageObject\Floor\FloorParameter.h">
+      <Filter>Source\Stage\StageObject\Floor</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

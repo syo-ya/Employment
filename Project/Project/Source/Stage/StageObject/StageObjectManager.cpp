@@ -3,7 +3,11 @@
 #include "Floor/FloorParameter.h"
 #include "Block/Block.h"
 #include "Block/BlockParameter.h"
-#include "../Library/json/json.hpp"
+#include "Item/SpeedUp/SpeedUp.h"
+#include "Item/SpeedUp/SpeedUpParameter.h"
+#include "Item/SpeedDown/SpeedDown.h"
+#include "Item/SpeedDown/SpeedDownParameter.h"
+#include "../../Library/json/json.hpp"
 
 using json = nlohmann::json;
 
@@ -14,6 +18,8 @@ StageObjectManager::StageObjectManager()
 	m_StageObjects = {};
 	m_OriginalFloors = nullptr;
 	m_OriginalBlocks = nullptr;
+	m_OriginalSpeedUps = nullptr;
+	m_OriginalSpeedDowns = nullptr;
 }
 
 StageObjectManager::~StageObjectManager()
@@ -26,6 +32,8 @@ void StageObjectManager::Init()
 	// 複製元となるクラスを生成
 	m_OriginalFloors = new Floor[FLOOR_MAX];
 	m_OriginalBlocks = new Block[BLOCK_MAX];
+	m_OriginalSpeedDowns = new SpeedDown[SPEEDDOWN_MAX];
+	m_OriginalSpeedUps = new SpeedUp[SPEEDUP_MAX];
 }
 
 /// <summary>
@@ -38,6 +46,10 @@ void StageObjectManager::Load()
 
 	// ブロックをロード
 	m_OriginalBlocks[BLOCK_00].Load("Data/Block/Block.x");
+
+	m_OriginalSpeedDowns[SPEEDDOWN_00].Load("Data/Item/SpeedDown.x");
+
+	m_OriginalSpeedUps[SPEEDUP_00].Load("Data/Item/SpeedUp.x");
 }
 
 void StageObjectManager::Start()
@@ -68,6 +80,8 @@ void StageObjectManager::Fin()
 {
 	delete[] m_OriginalFloors;
 	delete[] m_OriginalBlocks;
+	delete[] m_OriginalSpeedUps;
+	delete[] m_OriginalSpeedDowns;
 }
 
 Floor* StageObjectManager::CreateFloor(int id)
@@ -114,4 +128,51 @@ Block* StageObjectManager::CreateBlock(int id, VECTOR pos, VECTOR rot, VECTOR sc
 	block->SetTransform(pos, rot, scale);
 
 	return block;
+}
+
+SpeedUp* StageObjectManager::CreateSpeedUp(int id)
+{
+	// IDチェック
+	if (id < 0 || id > SPEEDUP_MAX) return nullptr;
+
+	// オリジナルから複製して生成
+	StageObject* speedUp = m_OriginalSpeedUps[id].Clone();
+
+	// リストに追加
+	m_StageObjects.push_back(speedUp);
+
+	// 返却すれば作った後にいろいろいじれる
+	return static_cast<SpeedUp*>(speedUp);
+}
+
+SpeedUp* StageObjectManager::CreateSpeedUp(int id, VECTOR pos, VECTOR rot, VECTOR scale)
+{
+	SpeedUp* speedUp = CreateSpeedUp(id);
+	speedUp->SetTransform(pos, rot, scale);
+
+	return speedUp;
+}
+
+
+SpeedDown* StageObjectManager::CreateSpeedDown(int id)
+{
+	// IDチェック
+	if (id < 0 || id > SPEEDDOWN_MAX) return nullptr;
+
+	// オリジナルから複製して生成
+	StageObject* sppedDown = m_OriginalSpeedDowns[id].Clone();
+
+	// リストに追加
+	m_StageObjects.push_back(sppedDown);
+
+	// 返却すれば作った後にいろいろいじれる
+	return static_cast<SpeedDown*>(sppedDown);
+}
+
+SpeedDown* StageObjectManager::CreateSpeedDown(int id, VECTOR pos, VECTOR rot, VECTOR scale)
+{
+	SpeedDown* sppedDown = CreateSpeedDown(id);
+	sppedDown->SetTransform(pos, rot, scale);
+
+	return sppedDown;
 }

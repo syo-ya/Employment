@@ -17,6 +17,8 @@ enum LcateObjectID
 	FLOOR_00,
 	PLAYER,
 	BLOCK_00,
+	SPEED_UP_00,
+	SPEED_DOWN_00,
 };
 
 inline void jsonConvXYZ(const nlohmann::json& j, VECTOR& v)

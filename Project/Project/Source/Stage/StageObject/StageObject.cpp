@@ -11,7 +11,6 @@ StageObject::StageObject()
 
 StageObject::~StageObject()
 {
-	Fin();
 }
 
 void StageObject::Start()

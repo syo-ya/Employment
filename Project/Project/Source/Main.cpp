@@ -5,7 +5,7 @@
 #include "Scene/SceneManager.h"
 #include "Input/Input.h"
 #include "FPS/FPS.h"
-#include "StageObject/Floor/Floor.h"
+#include "Stage/StageObject/Floor/Floor.h"
 #include "MyMath/MyMath.h"
 
 #define SCREEN_WIDTH 1600

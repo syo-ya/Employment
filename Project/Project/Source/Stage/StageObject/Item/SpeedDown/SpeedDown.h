@@ -4,12 +4,13 @@
 class CollisionAABB;
 
 // è∞ÉNÉâÉX
-class SpeedUp : public StageObject
+class SpeedDown : public StageObject
 {
 public:
-	SpeedUp() = default;
-	virtual ~SpeedUp() = default;
+	SpeedDown() = default;
+	virtual ~SpeedDown();
 
 	void Start() override;
+	void Fin() override;
 	StageObject* Clone() override;
 };

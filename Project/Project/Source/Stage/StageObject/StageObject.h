@@ -13,10 +13,12 @@ public:
 	void Load(const char* fileName);
 	void Update();
 	void Draw();
-	void Fin();
+	virtual void Fin();
 	virtual StageObject* Clone() = 0;
 
 	CollisionAABB* GetAABB() const { return m_AABB; }
+
+	int GetID() { return m_id; }
 
 	void SetTransform(VECTOR pos, VECTOR rot, VECTOR scale) { m_Pos = pos; m_Rot = rot; m_Scale = scale; }
 
@@ -26,4 +28,5 @@ protected:
 	VECTOR m_Rot;
 	VECTOR m_Scale;
 	CollisionAABB* m_AABB;	// “–‚½‚è”»’è
+	int m_id;
 };

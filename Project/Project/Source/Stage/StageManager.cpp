@@ -1,6 +1,6 @@
 #include "StageManager.h"
 #include "StageParameter.h"
-#include "../StageObject/StageObjectManager.h"
+#include "../Stage/StageObject/StageObjectManager.h"
 #include "../Player/PlayerManager.h"
 #include <fstream>
 
@@ -58,6 +58,16 @@ void StageManager::Start()
         {
             int id = obj.id - BLOCK_00;
             StageObjectManager::GetInstance()->CreateBlock(id, obj.pos, obj.rot, obj.scale);
+        }
+        else if (obj.id <= SPEED_UP_00)
+        {
+            int id = obj.id - SPEED_UP_00;
+            StageObjectManager::GetInstance()->CreateSpeedUp(id, obj.pos, obj.rot, obj.scale);
+        }
+        else if (obj.id <= SPEED_DOWN_00)
+        {
+            int id = obj.id - SPEED_DOWN_00;
+            StageObjectManager::GetInstance()->CreateSpeedDown(id, obj.pos, obj.rot, obj.scale);
         }
     }
 }

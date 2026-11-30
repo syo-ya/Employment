@@ -3,8 +3,10 @@
 #include "CollisionSphere.h"
 #include "../Player/PlayerManager.h"
 #include "../Player/Player.h"
-#include "../StageObject/Block/Block.h"
-#include "../StageObject/StageObjectManager.h"
+#include "../Stage/StageObject/Block/Block.h"
+#include "../Stage/StageObject/StageObjectManager.h"
+#include "../Stage/StageObject/Item/SpeedUp/SpeedUp.h"
+#include "../Stage/StageObject/Item/SpeedDown/SpeedDown.h"
 
 // Ã“I•Ï”‚Ì‰Šú‰»
 CollisionManager* CollisionManager::m_Instance = nullptr;

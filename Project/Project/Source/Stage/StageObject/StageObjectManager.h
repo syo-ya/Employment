@@ -5,6 +5,8 @@
 class StageObject;
 class Floor;
 class Block;
+class SpeedUp;
+class SpeedDown;
 
 // プレイヤーオブジェクト管理クラス
 class StageObjectManager
@@ -32,6 +34,12 @@ public:
 	Block* CreateBlock(int id);
 	Block* CreateBlock(int id, VECTOR pos, VECTOR rot, VECTOR scale);
 
+	SpeedUp* CreateSpeedUp(int id);
+	SpeedUp* CreateSpeedUp(int id, VECTOR pos, VECTOR rot, VECTOR scale);
+
+	SpeedDown* CreateSpeedDown(int id);
+	SpeedDown* CreateSpeedDown(int id, VECTOR pos, VECTOR rot, VECTOR scale);
+
 	// 管理中のプレイヤーを取得する
 	std::vector<StageObject*> GetStageObjects() { return m_StageObjects; }
 
@@ -40,4 +48,6 @@ private:
 	std::vector<StageObject*> m_StageObjects;
 	Floor* m_OriginalFloors;
 	Block* m_OriginalBlocks;
+	SpeedDown* m_OriginalSpeedDowns;
+	SpeedUp* m_OriginalSpeedUps;
 };

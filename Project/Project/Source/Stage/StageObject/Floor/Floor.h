@@ -8,8 +8,9 @@ class Floor : public StageObject
 {
 public:
 	Floor() = default;
-	virtual ~Floor() = default;
+	virtual ~Floor();
 
 	void Start() override;
+	void Fin() override;
 	StageObject* Clone() override;
 };

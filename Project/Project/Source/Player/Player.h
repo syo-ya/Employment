@@ -41,6 +41,8 @@ public:
 	void HitGoal();
 	void PlayAnimation(PlayerAnimationType anim, bool isLoop);
 	void UpdateAnimation();
+	bool GetStageRollFlg() { return StageRollFlg; }
+	float GetSpeedChange() { return SpeedChange; }
 	
 private:
 	int m_Handle;	// ‰æ‘œƒnƒ“ƒhƒ‹
@@ -57,7 +59,15 @@ private:
 	CollisionAABB* m_AABB;	// AABB‚Ì“–‚½‚è”»’è
 	CollisionSphere* m_SphereCollision;
 	bool m_IsGoal;
+	float MoveSpeed = 0.2f;
+	int StageRoll = 1;
+	bool StageRollFlg = true;
+	float StageRollTimer;
+	bool jumpFlg = false;
+	int itemFlg = 0;
+	float SpeedUpTimer = 0.0f;
+	float SpeedDownTimer = 0.0f;
+	float SpeedChange = 1.0;
+	void ItemGet(int ID, StageObject* obj);
+	void ItemEffect();
 };
-
-bool GetStageRollFlg();
-

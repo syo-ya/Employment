@@ -1,6 +1,6 @@
 #include "Floor.h"
-#include "../../Collision/CollisionManager.h"
-#include "../../Collision/CollisionAABB.h"
+#include "../../../Collision/CollisionManager.h"
+#include "../../../Collision/CollisionAABB.h"
 
 #define DEFAULT_POS VGet(0.0f, 0.0f, 0.0f)
 
@@ -10,6 +10,17 @@ void Floor::Start()
 	m_AABB->SetTargetPos(&m_Pos);
 	m_AABB->SetSize(VGet(20.0f, 20.0f, 100.0f));
 	m_AABB->SetLocalPos(VGet(0.0f, 0.0f, 0.0f));
+	m_id = 1;
+}
+
+void Floor::Fin()
+{
+	StageObject::Fin();
+}
+
+Floor::~Floor()
+{
+	Fin();
 }
 
 StageObject* Floor::Clone()

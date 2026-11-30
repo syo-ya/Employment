@@ -6,7 +6,7 @@
 #include "../Player/PlayerManager.h"
 #include "../Camera/CameraManager.h"
 #include "../Stage/StageManager.h"
-#include "../StageObject/StageObjectManager.h"
+#include "../Stage/StageObject/StageObjectManager.h"
 
 PlayScene::PlayScene() : SceneBase()
 {

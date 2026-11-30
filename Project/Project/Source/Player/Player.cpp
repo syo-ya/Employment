@@ -4,26 +4,21 @@
 #include "../Collision/CollisionManager.h"
 #include "../Collision/CollisionAABB.h"
 #include "../Collision/CollisionSphere.h"
-#include "../StageObject/StageObject.h"
+#include "../Stage/StageObject/StageObject.h"
 #include "../Camera/Camera.h"
 #include "../Scene/SceneManager.h"
 #include "../FPS/FPS.h"
 
-#define ROTATION_SPEED	0.1f
-#define JUMP_POW		0.4f
-#define GRAVITY			0.02f
-#define ANIMATION_SPEED 0.5f
-#define STAGE_ROOL_COOLTIME 1.0f
-
-float MoveSpeed = 0.2f;
-
-int StageRoll = 1;
-
-bool StageRollFlg = true;
-
-float StageRollTimer;
-
-bool jumpFlg = false;
+constexpr float ROTATION_SPEED = 0.1f;
+constexpr float JUMP_POW = 0.4f;
+constexpr float GRAVITY = 0.02f;
+constexpr float ANIMATION_SPEED = 0.5f;
+constexpr float STAGE_ROOL_COOLTIME = 2.0f;
+constexpr float PLAYER_HEIGHT = 3.0f;
+constexpr float ITEM_TIME = 10.0f;
+constexpr float SPEEDCHANGE_DEFAULT = 1.0f;
+constexpr float SPEEDCHANGE_UP = 2.0f;
+constexpr float SPEEDCHANGE_DOWN = 0.5f;
 
 // コンストラクタ
 Player::Player()
@@ -45,6 +40,7 @@ Player::Player()
 	m_SphereCollision = nullptr;
 	m_IsGoal = false;
 	StageRoll = 1;
+	StageRollTimer = 0;
 }
 
 // デストラクタ
@@ -214,6 +210,8 @@ void Player::Step()
 
 	PlayAnimation(PLAYER_ANIMATION_RUN, true);
 
+	Player::ItemEffect();
+
 	// 移動前の座標を記録
 	m_PrevPos = m_Pos;
 
@@ -227,7 +225,7 @@ void Player::Update()
 
 	if (StageRollTimer > 0)
 	{
-		StageRollTimer -= (1 / FPSSystem::GetFPS());
+		StageRollTimer -= 1 / GetFPS();
 	}
 
 	if (StageRollTimer <= 0 && !StageRollFlg)
@@ -237,7 +235,7 @@ void Player::Update()
 	}
 
 	// プレイヤーの高さ
-	float height = 3.0f; // 実際のプレイヤーの高さに変更
+	float height = PLAYER_HEIGHT; // 実際のプレイヤーの高さに変更
 
 	// 足元からモデル中心までのベクトル
 	VECTOR offset = VGet(
@@ -261,15 +259,15 @@ void Player::Update()
 	MV1SetScale(m_Handle, m_Scale);
 
 	UpdateAnimation();
-	
+
 	if (m_Pos.z - GetCameraPosZ() > 5.0f && m_Pos.z - GetCameraPosZ() < 15)
 	{
-		MoveSpeed = 0.25f;
+		MoveSpeed = 0.25f * SpeedChange;
 	}
 
 	if (m_Pos.z - GetCameraPosZ() >= 15)
 	{
-		MoveSpeed = 0.2f;
+		MoveSpeed = 0.2f * SpeedChange;
 	}
 
 	if (m_Pos.z - GetCameraPosZ() <= 5.0f)
@@ -287,7 +285,7 @@ void Player::Draw()
 
 	// 座標を描画する
 	DrawFormatString(0, 0, GetColor(255, 255, 255), "座標[%f, %f, %f]", m_Pos.x, m_Pos.y, m_Pos.z);
-	
+
 	// 回転値を描画する
 	DrawFormatString(0, 20, GetColor(255, 255, 255), "%f", m_Pos.z - GetCameraPosZ());
 
@@ -299,6 +297,11 @@ void Player::Draw()
 		m_AnimationNowTime,
 		m_AnimationTotalTime
 	);
+
+	DrawFormatString(0, 100, GetColor(255, 255, 255), "%d", itemFlg);
+	DrawFormatString(0, 120, GetColor(255, 255, 255), "%f", SpeedUpTimer);
+	DrawFormatString(0, 140, GetColor(255, 255, 255), "%f", SpeedDownTimer);
+	DrawFormatString(0, 180, GetColor(255, 255, 255), "%f", StageRollTimer);
 
 }
 
@@ -323,11 +326,22 @@ void Player::CheckHitStageObjects(const std::vector<StageObject*> objects)
 
 		if (m_AABB->CheckAABB(objAABB))
 		{
-			m_Pos.x = m_PrevPos.x;
-			m_Move.x = 0.0f;// 着地
-			if (StageRoll == 2 || StageRoll == 4)
+			if (obj->GetID() != 3 && obj->GetID() != 4)
 			{
-				jumpFlg = false;
+				m_Pos.x = m_PrevPos.x;
+				m_Move.x = 0.0f;// 着地
+				if (StageRoll == 2 || StageRoll == 4)
+				{
+					jumpFlg = false;
+				}
+			}
+			else if (obj->GetID() == 3)
+			{
+				Player::ItemGet(obj->GetID(), obj);
+			}
+			else if (obj->GetID() == 4)
+			{
+				Player::ItemGet(obj->GetID(), obj);
 			}
 		}
 	}
@@ -341,11 +355,22 @@ void Player::CheckHitStageObjects(const std::vector<StageObject*> objects)
 
 		if (m_AABB->CheckAABB(objAABB))
 		{
-			m_Pos.y = m_PrevPos.y;
-			m_Move.y = 0.0f;// 着地
-			if (StageRoll == 1 || StageRoll == 3)
+			if (obj->GetID() != 3 && obj->GetID() != 4)
 			{
-				jumpFlg = false;
+				m_Pos.y = m_PrevPos.y;
+				m_Move.y = 0.0f;// 着地
+				if (StageRoll == 1 || StageRoll == 3)
+				{
+					jumpFlg = false;
+				}
+			}
+			else if (obj->GetID() == 3)
+			{
+				Player::ItemGet(obj->GetID(), obj);
+			}
+			else if (obj->GetID() == 4)
+			{
+				Player::ItemGet(obj->GetID(), obj);
 			}
 		}
 	}
@@ -359,7 +384,66 @@ void Player::CheckHitStageObjects(const std::vector<StageObject*> objects)
 
 		if (m_AABB->CheckAABB(objAABB))
 		{
-			m_Pos.z = m_PrevPos.z;
+			if (obj->GetID() != 3 && obj->GetID() != 4)
+			{
+				m_Pos.z = m_PrevPos.z;
+			}
+			else if (obj->GetID() == 3)
+			{
+				Player::ItemGet(obj->GetID(), obj);
+			}
+			else if (obj->GetID() == 4)
+			{
+				Player::ItemGet(obj->GetID(), obj);
+			}
+		}
+	}
+}
+
+void Player::ItemGet(int ID,StageObject* obj)
+{
+	if (ID == 3)
+	{
+		itemFlg = 1;
+		SpeedUpTimer += ITEM_TIME;
+		SpeedDownTimer = 0;
+		obj->Fin();
+	}
+	if (ID == 4)
+	{
+		itemFlg = 2;
+		SpeedDownTimer += ITEM_TIME;
+		SpeedUpTimer = 0;
+		obj->Fin();
+	}
+}
+
+void Player::ItemEffect()
+{
+	if (itemFlg == 1)
+	{
+		SpeedUpTimer -= 1 / GetFPS();
+
+		SpeedChange = SPEEDCHANGE_UP;
+
+		if (SpeedUpTimer <= 0.0f)
+		{
+			SpeedUpTimer = 0.0f;
+			SpeedChange = SPEEDCHANGE_DEFAULT;
+			itemFlg = 0;
+		}
+	}
+	if (itemFlg == 2)
+	{
+		SpeedDownTimer -= 1 / GetFPS();
+
+		SpeedChange = SPEEDCHANGE_DOWN;
+
+		if (SpeedDownTimer <= 0.0f)
+		{
+			SpeedDownTimer = 0.0f;
+			SpeedChange = SPEEDCHANGE_DEFAULT;
+			itemFlg = 0;
 		}
 	}
 }
@@ -369,15 +453,10 @@ void Player::HitGoal()
 	m_IsGoal = true;
 }
 
-bool GetStageRollFlg()
-{
-	return StageRollFlg;
-}
-
 void Player::PlayAnimation(PlayerAnimationType anim, bool isLoop)
 {
 	// 再生中のアニメーションで呼ばれた場合は何もしない
-	if (anim == m_NowAnimation) return; 
+	if (anim == m_NowAnimation) return;
 
 	// 再生していたアニメーションはデタッチする
 	MV1DetachAnim(m_Handle, m_AnimationAttachIndex);

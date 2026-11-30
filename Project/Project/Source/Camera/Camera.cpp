@@ -69,7 +69,7 @@ void Camera::Update()
 	// ƒJƒƒ‰‚ÌˆÊ’u
 	m_Pos.x = 0.0f;                  // XŒÅ’è
 	m_Pos.y = 10.0f;                  // YŒÅ’è
-	m_Pos.z += 0.2;
+	m_Pos.z += 0.2 * m_TargetPlayer->GetSpeedChange();
 
 	m_Target.x = 5.0f * sinf(m_Roll);
 	m_Target.y = 10.0f - 5.0f * cosf(m_Roll);
@@ -128,7 +128,7 @@ void Camera::Update()
 
 	PosZ = m_Pos.z;
 
-	if (GetStageRollFlg())
+	if (m_TargetPlayer->GetStageRollFlg())
 	{
 		CameraRollFlg = true;
 	}

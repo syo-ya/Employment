@@ -158,13 +158,13 @@
     <ClCompile Include="Source\Scene\SceneManager.cpp" />
     <ClCompile Include="Source\Scene\GameOver.cpp" />
     <ClCompile Include="Source\Scene\TitleScene.cpp" />
-    <ClCompile Include="Source\StageObject\Block\Block.cpp" />
-    <ClCompile Include="Source\StageObject\Floor\Floor.cpp" />
-    <ClCompile Include="Source\StageObject\Item\SpeedDown\SpeedDown.cpp" />
-    <ClCompile Include="Source\StageObject\Item\SpeedUp\SpeedUp.cpp" />
-    <ClCompile Include="Source\StageObject\StageObject.cpp" />
-    <ClCompile Include="Source\StageObject\StageObjectManager.cpp" />
     <ClCompile Include="Source\Stage\StageManager.cpp" />
+    <ClCompile Include="Source\Stage\StageObject\Block\Block.cpp" />
+    <ClCompile Include="Source\Stage\StageObject\Floor\Floor.cpp" />
+    <ClCompile Include="Source\Stage\StageObject\Item\SpeedDown\SpeedDown.cpp" />
+    <ClCompile Include="Source\Stage\StageObject\Item\SpeedUp\SpeedUp.cpp" />
+    <ClCompile Include="Source\Stage\StageObject\StageObject.cpp" />
+    <ClCompile Include="Source\Stage\StageObject\StageObjectManager.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Source\Camera\Camera.h" />
@@ -187,17 +187,17 @@
     <ClInclude Include="Source\Scene\SceneParameter.h" />
     <ClInclude Include="Source\Scene\GameOver.h" />
     <ClInclude Include="Source\Scene\TitleScene.h" />
-    <ClInclude Include="Source\StageObject\Block\Block.h" />
-    <ClInclude Include="Source\StageObject\Block\BlockParameter.h" />
-    <ClInclude Include="Source\StageObject\Floor\Floor.h" />
-    <ClInclude Include="Source\StageObject\Floor\FloorParameter.h" />
-    <ClInclude Include="Source\StageObject\Item\SpeedDown\SpeedDown.h" />
-    <ClInclude Include="Source\StageObject\Item\SpeedDown\SpeedDownParameter.h" />
-    <ClInclude Include="Source\StageObject\Item\SpeedUp\SpeedUp.h" />
-    <ClInclude Include="Source\StageObject\Item\SpeedUp\SpeedUpParameter.h" />
-    <ClInclude Include="Source\StageObject\StageObject.h" />
-    <ClInclude Include="Source\StageObject\StageObjectManager.h" />
     <ClInclude Include="Source\Stage\StageManager.h" />
+    <ClInclude Include="Source\Stage\StageObject\Block\Block.h" />
+    <ClInclude Include="Source\Stage\StageObject\Block\BlockParameter.h" />
+    <ClInclude Include="Source\Stage\StageObject\Floor\Floor.h" />
+    <ClInclude Include="Source\Stage\StageObject\Floor\FloorParameter.h" />
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedDown\SpeedDown.h" />
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedDown\SpeedDownParameter.h" />
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedUp\SpeedUp.h" />
+    <ClInclude Include="Source\Stage\StageObject\Item\SpeedUp\SpeedUpParameter.h" />
+    <ClInclude Include="Source\Stage\StageObject\StageObject.h" />
+    <ClInclude Include="Source\Stage\StageObject\StageObjectManager.h" />
     <ClInclude Include="Source\Stage\StageParameter.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
